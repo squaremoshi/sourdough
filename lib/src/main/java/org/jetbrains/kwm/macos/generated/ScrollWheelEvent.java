@@ -16,8 +16,8 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  * {@snippet lang=c :
  * struct ScrollWheelEvent {
  *     WindowId window_id;
- *     double dx;
- *     double dy;
+ *     LogicalPixels dx;
+ *     LogicalPixels dy;
  * }
  * }
  */
@@ -89,7 +89,7 @@ public class ScrollWheelEvent {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * double dx
+     * LogicalPixels dx
      * }
      */
     public static final OfDouble dx$layout() {
@@ -101,7 +101,7 @@ public class ScrollWheelEvent {
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * double dx
+     * LogicalPixels dx
      * }
      */
     public static final long dx$offset() {
@@ -111,7 +111,7 @@ public class ScrollWheelEvent {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * double dx
+     * LogicalPixels dx
      * }
      */
     public static double dx(MemorySegment struct) {
@@ -121,7 +121,7 @@ public class ScrollWheelEvent {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * double dx
+     * LogicalPixels dx
      * }
      */
     public static void dx(MemorySegment struct, double fieldValue) {
@@ -133,7 +133,7 @@ public class ScrollWheelEvent {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * double dy
+     * LogicalPixels dy
      * }
      */
     public static final OfDouble dy$layout() {
@@ -145,7 +145,7 @@ public class ScrollWheelEvent {
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * double dy
+     * LogicalPixels dy
      * }
      */
     public static final long dy$offset() {
@@ -155,7 +155,7 @@ public class ScrollWheelEvent {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * double dy
+     * LogicalPixels dy
      * }
      */
     public static double dy(MemorySegment struct) {
@@ -165,7 +165,7 @@ public class ScrollWheelEvent {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * double dy
+     * LogicalPixels dy
      * }
      */
     public static void dy(MemorySegment struct, double fieldValue) {
