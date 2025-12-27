@@ -16,7 +16,9 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  * {@snippet lang=c :
  * struct MouseMovedEvent {
  *     WindowId window_id;
- *     struct LogicalPoint point;
+ *     struct LogicalPoint location_in_window;
+ *     struct LogicalPoint location_in_screen;
+ *     MouseButtonsSet pressed_buttons;
  * }
  * }
  */
@@ -28,7 +30,10 @@ public class MouseMovedEvent {
 
     private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
         kwm_macos_h.C_LONG_LONG.withName("window_id"),
-        LogicalPoint.layout().withName("point")
+        LogicalPoint.layout().withName("location_in_window"),
+        LogicalPoint.layout().withName("location_in_screen"),
+        kwm_macos_h.C_INT.withName("pressed_buttons"),
+        MemoryLayout.paddingLayout(4)
     ).withName("MouseMovedEvent");
 
     /**
@@ -82,48 +87,136 @@ public class MouseMovedEvent {
         struct.set(window_id$LAYOUT, window_id$OFFSET, fieldValue);
     }
 
-    private static final GroupLayout point$LAYOUT = (GroupLayout)$LAYOUT.select(groupElement("point"));
+    private static final GroupLayout location_in_window$LAYOUT = (GroupLayout)$LAYOUT.select(groupElement("location_in_window"));
 
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * struct LogicalPoint point
+     * struct LogicalPoint location_in_window
      * }
      */
-    public static final GroupLayout point$layout() {
-        return point$LAYOUT;
+    public static final GroupLayout location_in_window$layout() {
+        return location_in_window$LAYOUT;
     }
 
-    private static final long point$OFFSET = 8;
+    private static final long location_in_window$OFFSET = 8;
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * struct LogicalPoint point
+     * struct LogicalPoint location_in_window
      * }
      */
-    public static final long point$offset() {
-        return point$OFFSET;
+    public static final long location_in_window$offset() {
+        return location_in_window$OFFSET;
     }
 
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * struct LogicalPoint point
+     * struct LogicalPoint location_in_window
      * }
      */
-    public static MemorySegment point(MemorySegment struct) {
-        return struct.asSlice(point$OFFSET, point$LAYOUT.byteSize());
+    public static MemorySegment location_in_window(MemorySegment struct) {
+        return struct.asSlice(location_in_window$OFFSET, location_in_window$LAYOUT.byteSize());
     }
 
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * struct LogicalPoint point
+     * struct LogicalPoint location_in_window
      * }
      */
-    public static void point(MemorySegment struct, MemorySegment fieldValue) {
-        MemorySegment.copy(fieldValue, 0L, struct, point$OFFSET, point$LAYOUT.byteSize());
+    public static void location_in_window(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, location_in_window$OFFSET, location_in_window$LAYOUT.byteSize());
+    }
+
+    private static final GroupLayout location_in_screen$LAYOUT = (GroupLayout)$LAYOUT.select(groupElement("location_in_screen"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * struct LogicalPoint location_in_screen
+     * }
+     */
+    public static final GroupLayout location_in_screen$layout() {
+        return location_in_screen$LAYOUT;
+    }
+
+    private static final long location_in_screen$OFFSET = 24;
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * struct LogicalPoint location_in_screen
+     * }
+     */
+    public static final long location_in_screen$offset() {
+        return location_in_screen$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * struct LogicalPoint location_in_screen
+     * }
+     */
+    public static MemorySegment location_in_screen(MemorySegment struct) {
+        return struct.asSlice(location_in_screen$OFFSET, location_in_screen$LAYOUT.byteSize());
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * struct LogicalPoint location_in_screen
+     * }
+     */
+    public static void location_in_screen(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, location_in_screen$OFFSET, location_in_screen$LAYOUT.byteSize());
+    }
+
+    private static final OfInt pressed_buttons$LAYOUT = (OfInt)$LAYOUT.select(groupElement("pressed_buttons"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * MouseButtonsSet pressed_buttons
+     * }
+     */
+    public static final OfInt pressed_buttons$layout() {
+        return pressed_buttons$LAYOUT;
+    }
+
+    private static final long pressed_buttons$OFFSET = 40;
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * MouseButtonsSet pressed_buttons
+     * }
+     */
+    public static final long pressed_buttons$offset() {
+        return pressed_buttons$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * MouseButtonsSet pressed_buttons
+     * }
+     */
+    public static int pressed_buttons(MemorySegment struct) {
+        return struct.get(pressed_buttons$LAYOUT, pressed_buttons$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * MouseButtonsSet pressed_buttons
+     * }
+     */
+    public static void pressed_buttons(MemorySegment struct, int fieldValue) {
+        struct.set(pressed_buttons$LAYOUT, pressed_buttons$OFFSET, fieldValue);
     }
 
     /**
